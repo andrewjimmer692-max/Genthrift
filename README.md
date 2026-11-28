@@ -1,57 +1,112 @@
 # Genthrift
 
-A responsive front-end demo for a circular fashion marketplace where people can buy and sell pre-loved clothes.
+A full-stack marketplace for buying and selling pre-loved clothes — designed with a quiet,
+luxury-house aesthetic: ivory, forest green, champagne gold and couture serif typography.
 
-Live repo: https://github.com/andrewjimmer692-max/Genthrift
+**Live repo:** https://github.com/andrewjimmer692-max/Genthrift
 
 ## What's included
 
-- Editorial storefront with hero, category strip, and curated seed listings
-- Search, category/size/condition/price filters, and sorting
-- Product detail modal with seller trust signals, wishlist, follow, and report actions
-- Buyer flows: demo sign-in/up, cart, demo checkout, orders, offers, wishlist, following
-- Seller flows: create/publish/manage listings
+- Editorial luxury storefront: full-bleed hero, moving ticker, curated category tiles, latest edit
+- Real accounts with scrypt-hashed passwords and HTTP-only session cookies
+- Search plus category, size, condition and price filters, and sorting
+- Listing pages with seller profiles, reviews, wishlist, follow, offers and reporting
+- Listing creation with image upload (Multer) or image URL
+- Cart and cash-on-delivery checkout with shipping totals
+- Buyer orders, seller sales and order-status workflow
+- Offers sent/received with accept and decline
 - Buyer–seller messaging inbox
-- Admin/moderation view for reviewing and resolving reports
-- Local persistence via `localStorage` (demo data survives refresh)
-- Responsive layout for desktop, tablet, and mobile
+- Reviews after completed orders
+- Admin moderation for reports and listings
+- **Private owner analytics** for `andrewjimmer692@gmail.com` only:
+  - GMV, orders, pieces sold, average order value and average piece price
+  - 14-day revenue chart
+  - Buying analytics: unique/repeat buyers, spend per buyer, items per order, wishlist and cart intent
+  - Selling analytics: sellers, sellers with sales, repeat sellers, active listings, item revenue
+  - Top buyers, top sellers, top categories, order pipeline and recent orders
+- SQLite persistence via Node's built-in `node:sqlite`
+- Responsive layout for desktop, tablet and mobile
 
 ## Tech
 
 - React 19 + TypeScript
 - Vite 6
-- Lucide icons
-- Plain CSS (no Tailwind/build-time CSS framework)
+- Express 5
+- Node 22+ with built-in `node:sqlite`
+- Multer for local image uploads
+- Plain CSS with Google Fonts (Cormorant Garamond + Jost)
 
 ## Run locally
 
-Node.js 20+ is required.
+**Node.js 22 or newer is required** (`node:sqlite`).
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:5173
+Open http://localhost:5173
+
+- `npm run dev` starts the API on `http://localhost:3001` and Vite on `http://localhost:5173`.
+- Vite proxies `/api` and `/uploads` to the API.
 
 Production build:
 
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
-## Demo boundaries
+`npm start` serves the built app and API together on http://localhost:3001.
 
-This is a **front-end demo**:
+## Demo accounts
 
-- Authentication is local-only; no server or identity provider is connected.
-- Checkout does not collect payments or create real orders.
-- Images are loaded from Unsplash URLs; image upload is not implemented.
-- Admin access is a demo toggle, not a real role system.
+| Role | Email | Password |
+| --- | --- | --- |
+| Buyer | `buyer@genthrift.local` | `demo1234` |
+| Buyer | `aarav@genthrift.local` | `demo1234` |
+| Buyer | `noor@genthrift.local` | `demo1234` |
+| Seller | `mira@genthrift.local` | `demo1234` |
+| Seller | `rag@genthrift.local` | `demo1234` |
+| Seller | `rewear@genthrift.local` | `demo1234` |
+| Seller | `anouk@genthrift.local` | `demo1234` |
+| Moderator | `admin@genthrift.local` | `admin1234` |
+| Owner | `andrewjimmer692@gmail.com` | see below |
 
-To make it production-ready, connect a backend (e.g. Supabase) for auth, database, storage, real-time messaging, and a payment provider, then replace the `useStored` demo hooks with API calls and enforce row-level security.
+The owner account is created automatically on first run and is the **only** account that can see
+the private analytics tab. Set a private password before first run:
 
-## Reset demo data
+```bash
+SUPER_ADMIN_EMAIL=andrewjimmer692@gmail.com
+SUPER_ADMIN_PASSWORD=choose-a-strong-password
+```
 
-Use **Reset demo data** in the footer to clear local state and restore seed listings.
+If `SUPER_ADMIN_PASSWORD` is not set, the local-development fallback is `admin1234`. Change it for
+anything beyond local use.
+
+## Data and uploads
+
+- SQLite database: `data/genthrift.db`
+- Uploaded images: `data/uploads/`
+- Both are ignored by Git.
+- To reset all marketplace data, stop the server, delete `data/genthrift.db*`, and restart. The
+  seed catalog, demo orders, offers and messages are recreated.
+
+## Payment boundary
+
+This project intentionally uses **cash on delivery**. No card details are collected and no payment
+provider is connected. To take online payments, connect a provider (for example Razorpay or Stripe),
+add server-side payment intents/webhooks, and only mark an order paid after a verified webhook.
+
+## Admin analytics privacy
+
+- `/api/admin/analytics` is restricted server-side to the owner email.
+- The analytics tab is only rendered for that account.
+- Other admins keep access to moderation only and receive `403` from the analytics endpoint.
+
+## Production notes
+
+- Set `NODE_ENV=production` so session cookies are marked `Secure`.
+- Serve behind HTTPS.
+- Replace the default owner password.
+- Move uploads to object storage and SQLite to a managed database for multi-instance hosting.

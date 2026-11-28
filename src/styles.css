@@ -1,33 +1,38 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap");
 
 :root {
-  --cream: #f7f3ec;
-  --paper: #fffdf9;
-  --ink: #23211d;
-  --muted: #6f6a61;
-  --line: #e6ded2;
-  --terra: #c35f3c;
-  --terra-dark: #a64a2c;
-  --sage: #71806b;
-  --sage-soft: #e8ece3;
-  --gold: #b8893b;
-  --shadow: 0 18px 50px rgba(45, 35, 22, 0.09);
-  --radius: 18px;
-  font-family: "DM Sans", system-ui, sans-serif;
+  --cream: #f3eee4;
+  --paper: #fbf8f1;
+  --ink: #171712;
+  --muted: #716a5c;
+  --line: #ddd2bf;
+  --terra: #1f4a3d;
+  --terra-dark: #14352c;
+  --sage: #6f7e68;
+  --sage-soft: #e9ede4;
+  --gold: #b08a4a;
+  --gold-soft: #e7d8b8;
+  --emerald: #12352b;
+  --emerald-deep: #0b241d;
+  --shadow: 0 24px 60px rgba(32, 28, 19, 0.12);
+  --radius: 2px;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --body: "Jost", "DM Sans", system-ui, sans-serif;
+  font-family: var(--body);
   color: var(--ink);
   background: var(--cream);
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--cream); color: var(--ink); }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--body); font-weight: 400; letter-spacing: .005em; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 
-h1, h2, h3, h4 { font-family: "Fraunces", Georgia, serif; font-weight: 600; margin: 0; line-height: 1.1; }
-p { margin: 0; line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 500; margin: 0; line-height: 1.02; letter-spacing: -.01em; }
+p { margin: 0; line-height: 1.65; }
 
 .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
 
