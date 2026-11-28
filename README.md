@@ -74,15 +74,17 @@ npm start
 | Owner | `andrewjimmer692@gmail.com` | see below |
 
 The owner account is created automatically on first run and is the **only** account that can see
-the private analytics tab. Set a private password before first run:
+the private analytics tab. Copy `.env.example` to `.env` (loaded automatically, never committed) and
+set a private password before first run:
 
 ```bash
 SUPER_ADMIN_EMAIL=andrewjimmer692@gmail.com
 SUPER_ADMIN_PASSWORD=choose-a-strong-password
 ```
 
-If `SUPER_ADMIN_PASSWORD` is not set, the local-development fallback is `admin1234`. Change it for
-anything beyond local use.
+Outside production, the local-development fallback is `admin1234`. When `NODE_ENV=production`,
+the server refuses to start without `SUPER_ADMIN_PASSWORD`, so no default owner password is ever
+used in a deployed environment.
 
 ## Data and uploads
 

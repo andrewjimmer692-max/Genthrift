@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
+const envFile = path.join(root, ".env");
+if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 const dataDir = process.env.DATA_DIR || path.join(root, "data");
 const uploadsDir = path.join(dataDir, "uploads");
 fs.mkdirSync(uploadsDir, { recursive: true });
@@ -16,7 +18,13 @@ fs.mkdirSync(uploadsDir, { recursive: true });
 const SUPER_ADMIN_EMAIL = String(
   process.env.SUPER_ADMIN_EMAIL || "andrewjimmer692@gmail.com",
 ).toLowerCase();
-const SUPER_ADMIN_PASSWORD = process.env.SUPER_ADMIN_PASSWORD || "admin1234";
+const isProduction = process.env.NODE_ENV === "production";
+const SUPER_ADMIN_PASSWORD =
+  process.env.SUPER_ADMIN_PASSWORD || (isProduction ? "" : "admin1234");
+if (isProduction && !SUPER_ADMIN_PASSWORD) {
+  console.error("SUPER_ADMIN_PASSWORD must be set when NODE_ENV=production.");
+  process.exit(1);
+}
 
 const db = new DatabaseSync(path.join(dataDir, "genthrift.db"));
 db.exec("PRAGMA journal_mode = WAL");
