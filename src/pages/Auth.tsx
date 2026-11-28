@@ -46,7 +46,7 @@ export function LoginPage() {
     try {
       const data = await api<{ user: User }>("/auth/login", { method: "POST", body: { email, password } });
       setUser(data.user);
-      toast(`Welcome back, ${data.user.name.split(" ")[0]}.`);
+      toast(`Welcome back, ${data.user.name}.`);
       navigate(next, { replace: true });
     } catch (error) {
       toast((error as Error).message, "error");

@@ -149,7 +149,7 @@ export function AdminPage() {
                 <div className="list-row" key={order.id}>
                   <div className="list-row-main">
                     <strong>{order.id}</strong>
-                    <small>{order.shippingName} · {order.items.length} item(s) · {timeAgo(order.createdAt)}</small>
+                    <small>{order.shippingName} · {order.items.length} {order.items.length === 1 ? "item" : "items"} · {timeAgo(order.createdAt)}</small>
                   </div>
                   <StatusPill status={order.status} />
                   <strong>{money(order.total)}</strong>

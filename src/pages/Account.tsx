@@ -221,7 +221,7 @@ export function AccountPage() {
         <Avatar name={user.name} size={64} />
         <div style={{ flex: 1 }}>
           <div className="eyebrow"><span /> Your account</div>
-          <h1>Hi, {user.name.split(" ")[0]}.</h1>
+          <h1>Hi, {user.name}.</h1>
           <p className="muted">{user.email} {user.role === "admin" && <span className="status">Admin</span>}</p>
         </div>
         <Link className="btn btn-primary btn-sm" to="/sell"><Store size={15} /> List an item</Link>
@@ -319,7 +319,7 @@ export function AccountPage() {
                   ) : data.orders.map((order) => (
                     <div className="order-card" key={order.id}>
                       <div className="order-head">
-                        <div><strong>{order.id}</strong><small>{timeAgo(order.createdAt)} · {order.items.length} item(s)</small></div>
+                        <div><strong>{order.id}</strong><small>{timeAgo(order.createdAt)} · {order.items.length} {order.items.length === 1 ? "item" : "items"}</small></div>
                         <StatusPill status={order.status} />
                         <strong>{money(order.total)}</strong>
                       </div>

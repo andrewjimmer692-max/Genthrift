@@ -53,6 +53,7 @@ export function SellerPage() {
 
   if (loading) return <div className="container page"><Spinner label="Opening this closet…" /></div>;
   if (!seller) return <div className="container page"><EmptyState icon="🔍" title="Seller not found" /></div>;
+  const listingNoun = seller.activeListings === 1 ? "listing" : "listings";
 
   return (
     <div className="container page">
@@ -81,7 +82,7 @@ export function SellerPage() {
       </div>
 
       <section className="section" style={{ paddingTop: 30 }}>
-        <div className="section-head"><div><h2>In {seller.name.split(" ")[0]}’s closet</h2><p>{seller.activeListings} active listing(s).</p></div></div>
+        <div className="section-head"><div><h2>Inside {seller.name}</h2><p>{seller.activeListings} active {listingNoun}.</p></div></div>
         {listings.length === 0 ? (
           <EmptyState icon="🧺" title="Nothing listed right now.">Check back soon.</EmptyState>
         ) : (
